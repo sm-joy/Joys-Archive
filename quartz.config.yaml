@@ -1,50 +1,59 @@
-
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
-
 configuration:
-  pageTitle: "Code Archive"
+  pageTitle: "Joy's Archive"
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
 
+  # Remove this block if you do not have a Plausible account for the site.
   analytics:
     provider: plausible
 
   locale: en-US
 
-  # Canonical URL: GitHub Pages
-  baseUrl: sm-joy.github.io/Code-Archive
+  baseUrl: sm-joy.github.io/Joys-Archive
 
   ignorePatterns:
     - private
     - templates
     - .obsidian
+    - attachments
+    - _attachments
 
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
 
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      # Interface and headings: neutral grotesque
+      title: Schibsted Grotesk
+      header:
+        name: Schibsted Grotesk
+        weights: [500, 600, 700]
+      body:
+        name: Source Serif 4
+        weights: [400, 600]
+        includeItalic: true
+      code:
+        name: IBM Plex Mono
+        weights: [400, 500]
 
     colors:
       lightMode:
         light: "#faf8f8"
         lightgray: "#e5e5e5"
-        gray: "#727272"
+        gray: "#6f6f6f"
         darkgray: "#4e4e4e"
         dark: "#2b2b2b"
         secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: "rgba(143, 159, 169, 0.15)"
+        tertiary: "#4f6f67"
+        highlight: "rgba(40, 75, 99, 0.08)"
         textHighlight: "#fff23688"
 
       darkMode:
         light: "#161618"
         lightgray: "#393639"
-        gray: "#7f7f7f"
+        gray: "#8d8d90"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
         secondary: "#7b97aa"
@@ -60,7 +69,170 @@ configuration:
     enableRSS: true
 
 plugins:
-  # Transformers
+  # ═════════════ 1. LEFT COLUMN ═════════════
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+
+  - source: "@quartz-community/spacer"
+    enabled: true
+    options: {}
+    order: 25
+    layout:
+      position: left
+      priority: 25
+      display: mobile-only
+
+  # Toolbar row (group "toolbar", left to right: search, dark mode, reader mode)
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+      display: desktop-only
+
+  - source: "@quartz-community/explorer"
+    enabled: true
+    layout:
+      position: left
+      priority: 50
+
+  # ═════════════ 2. ABOVE THE ARTICLE ═════════════
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index
+
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+
+  # Properties panel (hidden by default; show per note with `quartz-properties: true`)
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      hidePropertiesView: true
+      collapsed: true
+      includeAll: false
+      includedProperties:
+        - description
+        - aliases
+      excludedProperties: []
+    order: 5
+    layout:
+      position: beforeBody
+      priority: 15
+      display: all
+
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+
+  - source: "@quartz-community/short-permalinks"
+    enabled: true
+    options:
+      optIn: true
+    layout:
+      position: beforeBody
+      priority: 25
+
+  - source: "@quartz-community/tag-list"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 30
+      condition: has-tags
+
+  # ═════════════ 3. RIGHT COLUMN (desktop only) ═════════════
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout:
+      position: right
+      priority: 10
+      display: desktop-only
+
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout:
+      position: right
+      priority: 20
+      display: desktop-only
+      condition: has-toc
+
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    layout:
+      position: right
+      priority: 30
+      display: desktop-only
+
+  # ═════════════ 4. BELOW THE ARTICLE ═════════════
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 10
+      condition: has-backlinks
+
+  - source: "@quartz-community/comments"
+    enabled: true
+    options:
+      provider: giscus
+      options:
+        repo: sm-joy/Joys-Archive
+        repoId: "PASTE_data-repo-id"
+        category: Announcements
+        categoryId: "PASTE_data-category-id"
+        lang: en
+    layout:
+      position: afterBody
+      priority: 40
+
+  - source: "@quartz-community/stacked-pages"
+    enabled: false
+    layout:
+      position: afterBody
+      priority: 50
+      display: all
+
+  # ═════════════ 5. FOOTER ═════════════
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/sm-joy/Joys-Archive
+    layout:
+      position: footer
+      priority: 50
+
+  # ═════════════ 6. NO VISIBLE POSITION ═════════════
+  # ----- Transformers  -----
   - source: "@quartz-community/created-modified-date"
     enabled: true
     options:
@@ -80,6 +252,10 @@ plugins:
       keepBackground: false
     order: 20
 
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     options:
@@ -94,23 +270,24 @@ plugins:
       parseBlockReferences: true
       enableYouTubeEmbed: true
       enableVideoEmbed: true
-      foldHeadings: true
-      foldLists: true
+      foldHeadings: false
+      foldLists: false
     order: 40
 
-  - source: "@quartz-community/github-flavored-markdown"
+  - source: "@quartz-community/unlisted-pages"
     enabled: true
-    order: 30
+    options: {}
+    order: 45
+
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
 
   - source: "@quartz-community/latex"
     enabled: true
     options:
       renderEngine: katex
     order: 80
-
-  - source: "@quartz-community/description"
-    enabled: true
-    order: 70
 
   - source: "@quartz-community/citations"
     enabled: false
@@ -124,32 +301,19 @@ plugins:
     enabled: false
     order: 92
 
-  # Table of contents
-  - source: "@quartz-community/table-of-contents"
-    enabled: true
-    order: 50
-    layout:
-      position: right
-      priority: 30
-
-  # Filters
+  # ----- Filters -----
   - source: "@quartz-community/explicit-publish"
-    enabled: false
-
-  - source: "@quartz-community/unlisted-pages"
-    enabled: true
-    options: {}
-    order: 45
+    enabled: false 
 
   - source: "@quartz-community/encrypted-pages"
-    enabled: true
+    enabled: false # enable only if you password-protect notes
     options:
       iterations: 600000
       passwordField: password
       unlistWhenEncrypted: false
       outputPath: static/encryptedContentIndex.json
 
-  # Emitters
+  # ----- Emitters and page types -----
   - source: "@quartz-community/favicon"
     enabled: true
 
@@ -157,9 +321,9 @@ plugins:
     enabled: true
 
   - source: "@quartz-community/cname"
-    enabled: true
+    enabled: false # only needed with a custom domain
 
-  - source: "@quartz-community/canvas-page"
+  - source: "@quartz-community/alias-redirects"
     enabled: true
 
   - source: "@quartz-community/content-page"
@@ -171,154 +335,9 @@ plugins:
   - source: "@quartz-community/tag-page"
     enabled: true
 
-  - source: "@quartz-community/bases-page"
-    enabled: true
-    options: {}
-    order: 50
-
-  # Navigation and discovery
-  - source: "@quartz-community/explorer"
-    enabled: true
-    layout:
-      position: left
-      priority: 50
-
-  - source: "@quartz-community/search"
-    enabled: true
-    layout:
-      position: left
-      priority: 20
-      group: toolbar
-      groupOptions:
-        grow: true
-
-  - source: "@quartz-community/graph"
-    enabled: true
-    layout:
-      position: right
-      priority: 10
-
-  - source: "@quartz-community/backlinks"
-    enabled: true
-    layout:
-      position: right
-      priority: 50
-
-  # Page components
-  - source: "@quartz-community/article-title"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 10
-
-  - source: "@quartz-community/content-meta"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 20
-
-  - source: "@quartz-community/tag-list"
-    enabled: false
-    layout:
-      position: beforeBody
-      priority: 30
-
-  - source: "@quartz-community/page-title"
-    enabled: true
-    layout:
-      position: left
-      priority: 10
-
-  - source: "@quartz-community/note-properties"
-    enabled: true
-    options:
-      includeAll: false
-      includedProperties:
-        - description
-        - tags
-        - aliases
-      excludedProperties: []
-      hidePropertiesView: false
-    order: 5
-    layout:
-      position: beforeBody
-      priority: 15
-      display: all
-
-  # Toolbar
-  - source: "@quartz-community/darkmode"
-    enabled: true
-    layout:
-      position: left
-      priority: 30
-      group: toolbar
-
-  - source: "@quartz-community/reader-mode"
-    enabled: true
-    layout:
-      position: left
-      priority: 35
-      group: toolbar
-
-  - source: "@quartz-community/spacer"
-    enabled: true
-    options: {}
-    order: 25
-    layout:
-      position: left
-      priority: 25
-      display: mobile-only
-
-  # Navigation components
-  - source: "@quartz-community/breadcrumbs"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 5
-      condition: not-index
-
-  - source: "@quartz-community/short-permalinks"
-    enabled: true
-    options:
-      optIn: true
-    layout:
-      position: beforeBody
-      priority: 25
-
-  - source: "@quartz-community/alias-redirects"
+  - source: "@quartz-community/canvas-page"
     enabled: true
 
-  # Optional features retained
-  - source: "@quartz-community/comments"
-    enabled: false
-    options:
-      provider: giscus
-      options: {}
-    layout:
-      position: afterBody
-      priority: 10
-
-  - source: "@quartz-community/recent-notes"
-    enabled: false
-
-  - source: "@quartz-community/stacked-pages"
-    enabled: false
-    layout:
-      position: afterBody
-      priority: 50
-      display: all
-
-  # Footer
-  - source: "@quartz-community/footer"
-    enabled: true
-    options:
-      links:
-        GitHub: https://github.com/sm-joy/Code-Archive
-    layout:
-      position: footer
-      priority: 50
-
-  # Layout and metadata
   - source: "@quartz-community/bases-page"
     enabled: true
     options: {}
@@ -333,18 +352,13 @@ layout:
 
   byPageType:
     "404":
-      positions:
-        beforeBody: []
-        left: []
-        right: []
+      template: minimal
 
     content: {}
 
     folder:
       exclude:
         - reader-mode
-      positions:
-        right: []
 
     tag:
       exclude:

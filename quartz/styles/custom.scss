@@ -1,3 +1,259 @@
-@use "./variables.scss" as *;
+// ───────────────────────── Tokens ─────────────────────────
+:root {
+  --ui-font: var(--headerFont, system-ui, sans-serif);
+  --radius: 6px;
+  --border: 1px solid var(--lightgray);
+}
 
-// put your custom CSS here!
+// ───────────────────────── Base ─────────────────────────
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+::selection {
+  background: var(--textHighlight, #fff23688);
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+// ───────────────────────── Reading text ─────────────────────────
+article {
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--ui-font);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin-top: 2.2em;
+    padding-bottom: 0.25em;
+    border-bottom: var(--border);
+  }
+
+  h3 {
+    margin-top: 1.8em;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--border);
+    margin: 2.5rem 0;
+  }
+}
+
+// Page title: fluid, never huge on phones
+.article-title {
+  font-family: var(--ui-font);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0.5rem 0 0.25rem;
+}
+
+// ───────────────────────── Links ─────────────────────────
+a.internal {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+article a.internal:not([role="anchor"]):not(.tag-link),
+article a.external {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--gray);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: none;
+    text-decoration-color: var(--secondary);
+  }
+}
+
+// ───────────────────────── Interface chrome ─────────────────────────
+.sidebar,
+.breadcrumb-container,
+.content-meta,
+.tags,
+.backlinks,
+footer,
+.page-listing {
+  font-family: var(--ui-font);
+}
+
+.page-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.content-meta,
+.breadcrumb-container {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.explorer,
+.toc,
+.backlinks {
+  font-size: 0.9rem;
+}
+
+.backlinks {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: var(--border);
+}
+
+footer {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+// Tags: flat outlined chips
+ul.tags > li > a.internal.tag-link {
+  background: none;
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--darkgray);
+
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+  }
+}
+
+// ───────────────────────── Callouts, quotes, code ─────────────────────────
+.callout {
+  border-radius: var(--radius);
+  border: var(--border);
+  border-left: 3px solid var(--color, var(--secondary));
+  box-shadow: none;
+
+  .callout-title {
+    font-family: var(--ui-font);
+    font-weight: 600;
+  }
+}
+
+blockquote {
+  border-left: 3px solid var(--lightgray);
+  color: var(--darkgray);
+}
+
+pre {
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+// ───────────────────────── Tables and math (wide content) ─────────────────────────
+article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+// ───────────────────────── Small screens ─────────────────────────
+@media (max-width: 800px) {
+  article {
+    line-height: 1.55;
+  }
+
+  article h2 {
+    margin-top: 1.9em;
+  }
+
+  .page-title {
+    font-size: 1.15rem;
+  }
+
+  .callout {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+  }
+}
+
+// ───────────────────────── Preferences and print ─────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .sidebar,
+  .backlinks,
+  .breadcrumb-container,
+  footer {
+    display: none !important;
+  }
+
+  article {
+    font-size: 11pt;
+  }
+}
